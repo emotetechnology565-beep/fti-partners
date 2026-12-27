@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { partnerApi } from '../lib/api';
 import type { ForwardedOrder, ForwardedOrderStatus } from '../lib/types';
+import { Loader } from './Loader';
 
 interface ForwardedOrdersSectionProps {
   orders: ForwardedOrder[];
@@ -79,8 +80,8 @@ export function ForwardedOrdersSection({
 
   if (loading) {
     return (
-      <div className="fti-card" style={{ textAlign: 'center', padding: 36, color: 'var(--fti-muted)' }}>
-        Loading order requests from FTI...
+      <div className="fti-card" style={{ padding: 40, display: 'grid', placeItems: 'center' }}>
+        <Loader size="md" label="Loading order requests from FTI…" />
       </div>
     );
   }

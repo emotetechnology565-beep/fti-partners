@@ -24,6 +24,7 @@ import { ListingFormSection } from './components/ListingFormSection';
 import { InventorySection } from './components/InventorySection';
 import { ForwardedOrdersSection } from './components/ForwardedOrdersSection';
 import { ProfileSection } from './components/ProfileSection';
+import { Loader } from './components/Loader';
 
 type ActiveTab = 'dashboard' | 'inventory' | 'orders' | 'profile';
 type InventoryFilter = 'all' | 'in_stock' | 'low_stock';
@@ -78,8 +79,8 @@ export function App() {
 
   if (sessionQuery.isPending) {
     return (
-      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', color: 'var(--fti-muted)' }}>
-        Loading FTI Partner Portal...
+      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: 'var(--fti-bg)' }}>
+        <Loader size="lg" label="Loading FTI Partner Portal…" />
       </div>
     );
   }
@@ -96,8 +97,8 @@ export function App() {
 
   if (identityQuery.isPending) {
     return (
-      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', color: 'var(--fti-muted)' }}>
-        Loading business profile...
+      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: 'var(--fti-bg)' }}>
+        <Loader size="lg" label="Loading business profile…" />
       </div>
     );
   }

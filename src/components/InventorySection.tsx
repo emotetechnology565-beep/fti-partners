@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Loader } from './Loader';
 import {
   AlertTriangle,
   Box,
@@ -418,8 +419,8 @@ export function InventorySection({
       )}
 
       {loading ? (
-        <div className="fti-card" style={{ padding: 40, textAlign: 'center', color: 'var(--fti-muted)', fontSize: 13.5 }}>
-          Loading your inventory...
+        <div className="fti-card" style={{ padding: 44, display: 'grid', placeItems: 'center' }}>
+          <Loader size="md" label="Loading your inventory…" />
         </div>
       ) : filtered.length === 0 ? (
         <div className="fti-card" style={{ padding: '48px 20px', textAlign: 'center' }}>
